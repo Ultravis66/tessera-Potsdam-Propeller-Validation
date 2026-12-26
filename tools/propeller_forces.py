@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""KT, 10KQ and efficiency of a propeller run from OpenFOAM's force file, against the measured open-water values.
+"""KT, 10KQ and efficiency of a propeller run from OpenFOAM's force file, against the measured open-water values
+and against published results with the same turbulence model (reference/published_cfd.csv).
 
   python3 propeller_forces.py <case> [--last 200] [--json record.json]
 
@@ -38,6 +39,13 @@ def reference_at(J, path):
     return None
 
 
+def published_at(J, model, path):
+    """[lowest, highest] published difference from the measurement at this J, per cent: {'KT': [..], '10KQ': [..]}"""
+    rows = [r for r in csv.DictReader(l for l in Path(path).read_text().splitlines() if not l.startswith('#'))
+            if r['model'] == model and abs(float(r['J']) - J) < 0.005]
+    return {k: [min(v), max(v)] for k in ('KT', '10KQ') for v in [[float(r[k + '_percent']) for r in rows]]} if rows else None
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('case')
@@ -47,6 +55,7 @@ def main():
     a.add_argument('--diameter', type=float, default=0.25, help='m')
     a.add_argument('--rho', type=float, default=998.67, help='kg/m3')
     a.add_argument('--reference', default=str(Path(__file__).resolve().parents[1] / 'reference' / 'pptc_open_water.csv'))
+    a.add_argument('--model', default='kOmegaSST', help='turbulence model of the published results to compare with')
     a.add_argument('--json', help='write the record to this file')
     o = a.parse_args()
 
@@ -71,6 +80,12 @@ def main():
     if ref:
         out['reference'] = {'KT': ref[0], '10KQ': ref[1]}
         out['difference_percent'] = {'KT': round(100 * (kt / ref[0] - 1), 2), '10KQ': round(100 * (10 * kq / ref[1] - 1), 2)}
+    pub = published_at(J, o.model, Path(o.reference).with_name('published_cfd.csv'))
+    if ref and pub:
+        out['published_difference_percent'] = {'model': o.model, **pub}
+        # points outside the published range (0: inside it)
+        out['outside_published_range_points'] = {
+            k: round(d - min(max(d, pub[k][0]), pub[k][1]), 2) for k, d in out['difference_percent'].items()}
     text = json.dumps(out, indent=2)
     print(text)
     if o.json:
