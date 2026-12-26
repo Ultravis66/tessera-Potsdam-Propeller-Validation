@@ -2,17 +2,15 @@
 
 Open-water thrust and torque of the Potsdam Propeller Test Case, meshed with [Tessera](https://github.com/Ultravis66/tessera) and solved with OpenFOAM 14, compared with the towing-tank measurements of SVA Potsdam. The same flow setup is run on three kinds of mesh, to see how much the meshing method changes the answer.
 
-**Status, 26 December 2026: in progress. There are no results yet.** Run 1 is running, run 2 is set up, and the mesh of run 3 is not built.
-
 ## Test matrix
 
 All runs: J = 1.2 (4.5 m/s, 900 rpm), the same solver settings.
 
-| Run | Mesh | Cells | Mesh check | Flow run |
-| --- | --- | ---: | --- | --- |
-| [1](cases/1_cut_offset) | Cut cells, offset layers | 14,096,941 | OK, skewness 3.50, non-orthogonality 80.1° | running |
-| [2](cases/2_snapped_planner) | Snapped cells, constraint planner layers | 13,457,102 | OK, skewness 3.50, non-orthogonality 83.9° | waiting |
-| [3](cases/3_cut_planner) | Cut cells, constraint planner layers | not built | | |
+| Run | Mesh | Cells | Mesh check |
+| --- | --- | ---: | --- |
+| [1](cases/1_cut_offset) | Cut cells, offset layers | 14,096,941 | OK, skewness 3.50, non-orthogonality 80.1° |
+| [2](cases/2_snapped_planner) | Snapped cells, constraint planner layers | 13,457,102 | OK, skewness 3.50, non-orthogonality 83.9° |
+| [3](cases/3_cut_planner) | Cut cells, constraint planner layers | | |
 
 ## Reference
 
@@ -75,7 +73,6 @@ Both use the same refinement zones: 1 mm round the blade tips, 2 mm round the pr
 | `cases/` | mesh settings (`system/meshDict`), boundary conditions (`0/`), solver files and the GUI setup of each run |
 | `reference/` | the measured values |
 | `tools/propeller_forces.py` | KT, 10KQ and their differences from the measurements, out of a run's force file |
-| `results/` | one record per finished run |
 
 The meshes and flow fields are too large to keep here. The propeller geometry is not included either: it is free to download from [SVA Potsdam](https://www.sva-potsdam.de/en/pptc-smp11-workshop/). The surfaces used here were prepared from it in the Tessera pre-processor.
 
