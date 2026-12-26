@@ -1,0 +1,135 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/triSurface/vp1304_mrf.fms";
+
+// Suggested from the geometry's size (diagonal 5.154; at least ten cells across its narrowest extent); refine in the Settings tab.
+maxCellSize      0.064;
+
+// Boundary layers: Settings tab -> Boundary layers -> patchBoundaryLayers, per patch.
+
+// Patch types guessed from the names (patch: inlet/outlet/farfield; wall: the rest)
+renameBoundary
+{
+    newPatchNames
+    {
+        hub                  { newName hub; type wall; }
+        blades               { newName blades; type wall; }
+        shaft                { newName shaft; type wall; }
+        bladeEdges           { newName bladeEdges; type wall; }
+        bladeThin            { newName bladeThin; type wall; }
+        farfield             { newName farfield; type patch; }
+        inlet                { newName inlet; type patch; }
+        outlet               { newName outlet; type patch; }
+    }
+}
+localRefinement
+{
+    hub
+    {
+        cellSize                0.002;
+    }
+    shaft
+    {
+        cellSize                0.004;
+    }
+    blades
+    {
+        cellSize                0.001;
+        refinementThickness     0.004;
+    }
+    bladeEdges
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    bladeThin
+    {
+        cellSize                0.000125;
+        refinementThickness     0.0004;
+    }
+}
+objectRefinements
+{
+    bladeZone
+    {
+        type                    cone;
+        p0                      ( -0.04 0 0 );
+        p1                      ( 0.05 0 0 );
+        radius0                 0.14;
+        radius1                 0.14;
+        cellSize                0.002;
+    }
+    tipRing
+    {
+        type                    hollowCone;
+        p0                      ( -0.025 0 0 );
+        p1                      ( 0.03 0 0 );
+        radius0_Outer           0.133;
+        radius1_Outer           0.133;
+        radius0_Inner           0.108;
+        radius1_Inner           0.108;
+        cellSize                0.001;
+    }
+    wake
+    {
+        type                    cone;
+        p0                      ( -0.6 0 0 );
+        p1                      ( -0.04 0 0 );
+        radius0                 0.15;
+        radius1                 0.15;
+        cellSize                0.004;
+    }
+    near
+    {
+        type                    cone;
+        p0                      ( -1.2 0 0 );
+        p1                      ( 0.35 0 0 );
+        radius0                 0.25;
+        radius1                 0.25;
+        cellSize                0.008;
+    }
+    mid
+    {
+        type                    cone;
+        p0                      ( -2.5 0 0 );
+        p1                      ( 0.8 0 0 );
+        radius0                 0.45;
+        radius1                 0.45;
+        cellSize                0.016;
+    }
+}
+boundaryLayers
+{
+    boundaryLayerArchitecture offsetLayers;
+    gradualRetraction       8;
+    thicknessRatio          1.24;
+    maxFirstLayerThickness  1.5e-05;
+    targetLayerThickness    0.0012;
+    patchBoundaryLayers
+    {
+        blades
+        {
+            nLayers                 14;
+        }
+        bladeEdges
+        {
+            nLayers                 14;
+        }
+        bladeThin
+        {
+            nLayers                 14;
+        }
+    }
+}
+
+meshQuality
+{
+    faceTetSearchLimit 1000000000;
+}

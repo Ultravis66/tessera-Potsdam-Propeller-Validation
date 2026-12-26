@@ -1,0 +1,92 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 283.87236805165634;
+boundaryField
+{
+    Inlet
+    {
+        type            fixedValue;
+        value           uniform 283.87236805165634;
+    }
+    Outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 283.87236805165634;
+        value           uniform 283.87236805165634;
+    }
+    Symmetry
+    {
+        type            symmetry;
+    }
+    Wall_Base
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Blade_1
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Blade_2
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Blade_3
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Blade_4
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Blade_5
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Mid
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Nose
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+    Wall_Shaft
+    {
+        type            omegaWallFunction;
+        blended         true;
+        value           uniform 283.87236805165634;
+    }
+}
+
+// ************************************************************************* //

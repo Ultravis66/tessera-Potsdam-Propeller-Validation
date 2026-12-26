@@ -1,0 +1,84 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.0030375;
+boundaryField
+{
+    Inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.01;
+        value           uniform 0.0030375;
+    }
+    Outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.0030375;
+        value           uniform 0.0030375;
+    }
+    Symmetry
+    {
+        type            symmetry;
+    }
+    Wall_Base
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Blade_1
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Blade_2
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Blade_3
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Blade_4
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Blade_5
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Mid
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Nose
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+    Wall_Shaft
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0030375;
+    }
+}
+
+// ************************************************************************* //

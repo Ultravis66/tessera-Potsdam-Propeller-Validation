@@ -1,0 +1,82 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -1 0 0 0 0];
+internalField   uniform 0.0;
+boundaryField
+{
+    Inlet
+    {
+        type            calculated;
+        value           uniform 0.0;
+    }
+    Outlet
+    {
+        type            calculated;
+        value           uniform 0.0;
+    }
+    Symmetry
+    {
+        type            symmetry;
+    }
+    Wall_Base
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Blade_1
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Blade_2
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Blade_3
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Blade_4
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Blade_5
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Mid
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Nose
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+    Wall_Shaft
+    {
+        type            nutUSpaldingWallFunction;
+        value           uniform 0.0;
+    }
+}
+
+// ************************************************************************* //

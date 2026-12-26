@@ -1,0 +1,230 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/triSurface/vp1304_mrf.fms";
+maxCellSize     0.128;
+renameBoundary
+{
+    newPatchNames
+    {
+        Wall_Nose
+        {
+            newName                 Wall_Nose;
+            type                    wall;
+        }
+        Wall_Blade_1
+        {
+            newName                 Wall_Blade_1;
+            type                    wall;
+        }
+        Wall_Blade_2
+        {
+            newName                 Wall_Blade_2;
+            type                    wall;
+        }
+        Wall_Blade_5
+        {
+            newName                 Wall_Blade_5;
+            type                    wall;
+        }
+        Wall_Shaft
+        {
+            newName                 Wall_Shaft;
+            type                    wall;
+        }
+        Wall_Base
+        {
+            newName                 Wall_Base;
+            type                    wall;
+        }
+        Wall_Blade_3
+        {
+            newName                 Wall_Blade_3;
+            type                    wall;
+        }
+        Wall_Blade_4
+        {
+            newName                 Wall_Blade_4;
+            type                    wall;
+        }
+        Wall_Mid
+        {
+            newName                 Wall_Mid;
+            type                    wall;
+        }
+        Symmetry
+        {
+            newName                 Symmetry;
+            type                    symmetry;
+        }
+        Inlet
+        {
+            newName                 Inlet;
+            type                    patch;
+        }
+        Outlet
+        {
+            newName                 Outlet;
+            type                    patch;
+        }
+    }
+}
+
+localRefinement
+{
+    Wall_Blade_1
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    Wall_Blade_2
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    Wall_Blade_3
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    Wall_Blade_4
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    Wall_Blade_5
+    {
+        cellSize                0.0005;
+        refinementThickness     0.0015;
+    }
+    Wall_Nose
+    {
+        cellSize                0.002;
+    }
+    Wall_Mid
+    {
+        cellSize                0.002;
+    }
+    Wall_Shaft
+    {
+        cellSize                0.004;
+    }
+    Wall_Base
+    {
+        cellSize                0.004;
+    }
+}
+
+objectRefinements
+{
+    bladeZone
+    {
+        type                    cone;
+        p0                      ( -0.04 0 0 );
+        p1                      ( 0.05 0 0 );
+        radius0                 0.14;
+        radius1                 0.14;
+        cellSize                0.002;
+    }
+    tipRing
+    {
+        type                    hollowCone;
+        p0                      ( -0.025 0 0 );
+        p1                      ( 0.03 0 0 );
+        radius0_Outer           0.133;
+        radius1_Outer           0.133;
+        radius0_Inner           0.108;
+        radius1_Inner           0.108;
+        cellSize                0.001;
+    }
+    wake
+    {
+        type                    cone;
+        p0                      ( -0.6 0 0 );
+        p1                      ( -0.04 0 0 );
+        radius0                 0.15;
+        radius1                 0.15;
+        cellSize                0.004;
+    }
+    near
+    {
+        type                    cone;
+        p0                      ( -1.2 0 0 );
+        p1                      ( 0.35 0 0 );
+        radius0                 0.25;
+        radius1                 0.25;
+        cellSize                0.008;
+    }
+    mid
+    {
+        type                    cone;
+        p0                      ( -2.5 0 0 );
+        p1                      ( 0.8 0 0 );
+        radius0                 0.45;
+        radius1                 0.45;
+        cellSize                0.016;
+    }
+}
+
+boundaryLayers
+{
+    boundaryLayerArchitecture constraintPlanner;
+    gradualRetraction       8;
+    thicknessRatio          1.24;
+    maxFirstLayerThickness  1.5e-05;
+    targetLayerThickness    0.0012;
+    patchBoundaryLayers
+    {
+        Wall_Blade_1
+        {
+            nLayers                 14;
+        }
+        Wall_Blade_2
+        {
+            nLayers                 14;
+        }
+        Wall_Blade_3
+        {
+            nLayers                 14;
+        }
+        Wall_Blade_4
+        {
+            nLayers                 14;
+        }
+        Wall_Blade_5
+        {
+            nLayers                 14;
+        }
+        Wall_Mid
+        {
+            nLayers                 14;
+        }
+        Wall_Shaft
+        {
+            nLayers                 5;
+            allowDiscontinuity      true;
+        }
+        Wall_Base
+        {
+            nLayers                 5;
+            allowDiscontinuity      true;
+        }
+        Wall_Nose
+        {
+            nLayers                 5;
+            allowDiscontinuity      true;
+        }
+    }
+}
+
+meshQuality
+{
+    faceTetSearchLimit      1000000000;
+}
+

@@ -1,0 +1,74 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (-4.5 0.0 0.0);
+boundaryField
+{
+    Inlet
+    {
+        type            surfaceNormalFixedValue;
+        refValue        uniform -4.5;
+    }
+    Outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (0.0 0.0 0.0);
+        value           uniform (0.0 0.0 0.0);
+    }
+    Symmetry
+    {
+        type            symmetry;
+    }
+    Wall_Base
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Blade_1
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Blade_2
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Blade_3
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Blade_4
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Blade_5
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Mid
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Nose
+    {
+        type            MRFnoSlip;
+    }
+    Wall_Shaft
+    {
+        type            MRFnoSlip;
+    }
+}
+
+// ************************************************************************* //
