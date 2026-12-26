@@ -40,10 +40,9 @@ The computed force is taken on the blades only, without hub and shaft, as in the
 | Boundaries | velocity inlet, pressure outlet, symmetry on the outer cylinder |
 | Relaxation | pressure 0.2, velocity 0.7, k and omega 0.5, held for the whole run |
 | Pressure equation | solved to 10 % per pass, one non-orthogonal correction |
-| Schemes | first-order upwind at the start, then second order; the switch comes at the same iteration on every mesh |
-| Length | at least 1,500 iterations |
+| Schemes | first-order upwind until the run has settled, then second order until it has settled again |
 
-A run counts as converged when the residuals have dropped by three orders of magnitude or, where they cannot, when thrust and torque have stopped moving ([ITTC 7.5-03-02-03](https://www.ittc.info/media/8165/75-03-02-03.pdf), section 3.8).
+A run has settled when, over the last 100 iterations, thrust and torque each stay within 0.5 % with no drift left and the continuity error has stopped falling. The same rule is used on every mesh. The ITTC guideline ([7.5-03-02-03](https://www.ittc.info/media/8165/75-03-02-03.pdf), section 3.8) asks for residuals three orders of magnitude down, or steady forces where that is not reached.
 
 ### Start of the run
 
