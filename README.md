@@ -42,7 +42,7 @@ The computed force is taken on the blades only, without hub and shaft, as in the
 | Pressure equation | solved to 10 % per pass, one non-orthogonal correction |
 | Schemes | first-order upwind until the run has settled, then second order until it has settled again |
 
-A run has settled when, over the last 100 iterations, thrust and torque each stay within 0.5 % with no drift left and the continuity error has stopped falling. The same rule is used on every mesh. The ITTC guideline ([7.5-03-02-03](https://www.ittc.info/media/8165/75-03-02-03.pdf), section 3.8) asks for residuals three orders of magnitude down, or steady forces where that is not reached.
+A run has settled when, over the last 200 iterations, thrust and torque each stay within 0.5 % with no drift left and the continuity error has stopped falling. The same rule is used on every mesh. The ITTC guideline ([7.5-03-02-03](https://www.ittc.info/media/8165/75-03-02-03.pdf), section 3.8) asks for residuals three orders of magnitude down, or steady forces where that is not reached.
 
 ### Start of the run
 
