@@ -1,0 +1,84 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      kt;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.0030375;
+boundaryField
+{
+    Inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.01;
+        value           uniform 0.0030375;
+    }
+    Outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.0030375;
+        value           uniform 0.0030375;
+    }
+    Symmetry
+    {
+        type            symmetry;
+    }
+    Wall_Base
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Blade_1
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Blade_2
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Blade_3
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Blade_4
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Blade_5
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Mid
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Nose
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+    Wall_Shaft
+    {
+        type            fixedValue;
+        value           uniform 0.0;
+    }
+}
+
+// ************************************************************************* //

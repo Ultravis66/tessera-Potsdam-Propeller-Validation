@@ -108,7 +108,7 @@
   "yPlus": true
  },
  "numerics": {
-  "accuracy": "robust",
+  "accuracy": "balanced",
   "cflMax": 100.0,
   "cflMaxUpdate": 0.2,
   "cflMin": 1.0,
@@ -129,6 +129,7 @@
   "outerCorrectors": 1,
   "pressureCorrectors": 2,
   "pressureGradient": "gaussLinear",
+  "pressureRelTol": 0.01,
   "pseudoCo": 0.5,
   "pseudoCoMax": 0.0,
   "pseudoRampAfter": 200,
@@ -296,7 +297,7 @@
   "cores": 32,
   "deltaT": 0.001,
   "endTime": 1.0,
-  "iterations": 1500,
+  "iterations": 3000,
   "keepLast": 1,
   "maxAlphaCo": 1.0,
   "maxCo": 1.0,

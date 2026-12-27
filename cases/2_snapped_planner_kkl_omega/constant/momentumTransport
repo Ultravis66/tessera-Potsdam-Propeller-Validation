@@ -17,9 +17,11 @@ FoamFile
 simulationType  RAS;
 RAS
 {
-    model           kOmegaSST;
+    model           transitionKKL;
     turbulence      yes;
     printCoeffs     yes;
+    kFreeStream     0.0030375;
+    omegaFreeStream 25.54851312464907;
 }
 
 // ************************************************************************* //

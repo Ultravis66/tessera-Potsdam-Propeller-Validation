@@ -37,11 +37,11 @@ solvers
     Phi
     {
         $p;
-        tolerance       1e-08;
         relTol          0;
+        tolerance       1e-08;
         maxIter         25;
     }
-    "(U|k|omega)"
+    "(U|kt|kl|omega)"
     {
         solver          smoothSolver;
         smoother        symGaussSeidel;
@@ -49,7 +49,7 @@ solvers
         relTol          0.1;
         minIter         1;
     }
-    "(U|k|omega)Final"
+    "(U|kt|kl|omega)Final"
     {
         solver          smoothSolver;
         smoother        symGaussSeidel;
@@ -62,6 +62,12 @@ solvers
 SIMPLE
 {
     nNonOrthogonalCorrectors 1;
+    residualControl
+    {
+        p               1e-08;
+        U               1e-08;
+        "(kt|kl|omega)" 1e-08;
+    }
     consistent               no;
 }
 
@@ -74,7 +80,7 @@ relaxationFactors
     equations
     {
         U               0.7;
-        "(k|omega)"     0.5;
+        "(kt|kl|omega)" 0.7;
     }
 }
 

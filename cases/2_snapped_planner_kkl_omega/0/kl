@@ -10,25 +10,24 @@ FoamFile
     format      ascii;
     class       volScalarField;
     location    "0";
-    object      k;
+    object      kl;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 dimensions      [0 2 -2 0 0 0 0];
-internalField   uniform 0.0030375;
+internalField   uniform 0.0;
 boundaryField
 {
     Inlet
     {
-        type            turbulentIntensityKineticEnergyInlet;
-        intensity       0.01;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Outlet
     {
         type            inletOutlet;
-        inletValue      uniform 0.0030375;
-        value           uniform 0.0030375;
+        inletValue      uniform 0.0;
+        value           uniform 0.0;
     }
     Symmetry
     {
@@ -36,48 +35,48 @@ boundaryField
     }
     Wall_Base
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Blade_1
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Blade_2
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Blade_3
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Blade_4
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Blade_5
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Mid
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Nose
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
     Wall_Shaft
     {
-        type            kqRWallFunction;
-        value           uniform 0.0030375;
+        type            fixedValue;
+        value           uniform 0.0;
     }
 }
 

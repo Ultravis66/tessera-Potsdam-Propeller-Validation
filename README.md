@@ -11,9 +11,11 @@ Run 1 (cut cells, offset layers, 14.1 million cells) at J = 1.2, with three turb
 | Turbulence model | Thrust | Difference | Torque | Difference | Efficiency | Swing of thrust, torque | Iteration |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Measured** | **258.8 N** | | **17.03 N m** | | **0.726** | | |
-| [k-omega SST](cases/1_cut_offset), fully turbulent | 224.7 N | −13.2 % | 16.09 N m | −5.5 % | 0.667 | 0.1 %, 0.1 % | 682 |
+| [k-omega SST](cases/1_cut_offset), fully turbulent | 224.7 N | −13.2 % | 16.09 N m | −5.5 % | 0.667 | 0.1 %, 0.1 % | 948 |
 | [k-omega SST with transition](cases/1_cut_offset_sst_transition) (γ-Reθ) | 240.7 N | −7.0 % | 16.27 N m | −4.4 % | 0.706 | 0.2 %, 0.3 % | 1,403 |
 | [**k-kL-omega**](cases/1_cut_offset_kkl_omega) (transition) | **244.7 N** | **−5.5 %** | **16.75 N m** | **−1.6 %** | **0.697** | 0.2 %, 0.5 % | 1,557 |
+
+Run 2 (snapped cells) with k-kL-omega is running; its result will be added here. Its mesh differs from the one of run 1 in more than the method: see [How run 2 differs from run 1](#how-run-2-differs-from-run-1).
 
 Letting the boundary layer be laminar where it is laminar brings back 6 to 8 of the 13 points missing in thrust. k-kL-omega is the closest on both thrust and torque. The records are in [`results/`](results).
 
@@ -61,12 +63,12 @@ Whole cells in 3D: the stacks of boundary-layer cells on both sides of the blade
 
 ## Test matrix
 
-All runs: J = 1.2 (4.5 m/s, 900 rpm). Run 1 is made with three turbulence models to find the one for the other two meshes, which then get the same settings.
+All runs: J = 1.2 (4.5 m/s, 900 rpm). Run 1 is made with three turbulence models to find the one for the other two meshes. That is k-kL-omega; runs 2 and 3 are made with it and the same flow settings.
 
 | Run | Mesh | Cells | Mesh check |
 | --- | --- | ---: | --- |
 | [1](cases/1_cut_offset) | Cut cells, offset layers | 14,096,941 | OK, skewness 3.50, non-orthogonality 80.1° |
-| [2](cases/2_snapped_planner) | Snapped cells, constraint planner layers | 13,457,102 | OK, skewness 3.50, non-orthogonality 83.9° |
+| [2](cases/2_snapped_planner_kkl_omega) | Snapped cells, constraint planner layers | 13,457,102 | OK, skewness 3.50, non-orthogonality 83.9° |
 | [3](cases/3_cut_planner) | Cut cells, constraint planner layers | | |
 
 ## Reference
@@ -146,7 +148,7 @@ A run has settled when, over the last 200 iterations, thrust and torque each sta
 
 ### The transition runs
 
-Both start from the plain SST result at iteration 682 and differ from each other in the turbulence model only.
+On the mesh of run 1 both start from the plain SST result at iteration 682 and differ from each other in the turbulence model only. Run 2 starts afresh.
 
 * The models are OpenFOAM's `kOmegaSSTLM` and `kkLOmega` with two corrections, built by Tessera as `libtransitionModels.so`: the onset is worked out in the rotating frame, and the turbulence of the inflow is held up to the propeller. Without the second one it dies away on the way to the blades.
 * The incoming turbulence is k = 0.00304 m²/s² with omega = 284 1/s for SST, and the same state for k-kL-omega, whose omega is 0.09 times that of SST (25.5 1/s).
@@ -154,10 +156,10 @@ Both start from the plain SST result at iteration 682 and differ from each other
 
 ### Start of the run
 
-The runs start from a potential flow at full rotation with zero pressure. This start and the first 20 iterations are made on the command line, and the run is continued from there in the Tessera GUI. Starts that did not work on the mesh of run 1:
+The runs start from a potential flow at full rotation with zero pressure. For run 1 this start and the first 20 iterations were made on the command line, and the run was continued from there in the Tessera GUI. The GUI now makes the same start itself; run 2 is set up and run in the GUI from the first iteration. Starts that did not work on the mesh of run 1:
 
 * A far-field condition on the outer cylinder let the water out sideways behind the inlet. Only 0.7 to 1 m/s of the 4.5 m/s reached the propeller, and the speed ran away behind the blades.
-* The GUI's own potential-flow start, with a loosened pressure tolerance, diverged within 6 iterations. It differs from the working start in two ways, a looser potential solution and a computed starting pressure; which one matters was not separated.
+* The GUI's earlier potential-flow start, with a loosened pressure tolerance, diverged within 6 iterations. It differs from the working start in two ways, a looser potential solution and a computed starting pressure; which one matters was not separated.
 
 ## The meshes
 
@@ -170,9 +172,40 @@ Each mesh was used as it was built; none was changed for these runs. They are no
 | Layers on the blades | 14, first cell 15 µm (thinner on the thin edges) | 14, first cell 15 µm |
 | Average y+ by area | main blade surface 3.2, blade edges 1.6, thinnest edges 0.8, hub 113, shaft 191 | |
 | Layers on the hub | none | 14 between the blades, thin single layer on nose, shaft and base |
-| Blade feet | gap between blade and hub closed | corner between blade fronts and hub filled up to 1.5 mm |
+| Blade feet | gap between blade and hub closed, the narrow corner under the blade fronts left open | the same gap closed, and that corner filled, up to 1.5 mm |
+| Blade surface | one patch, thin edges split off for finer cells | one patch per blade, no split |
+| Faces between cells at more than 70° | 5,420 | 821 |
 
-Both use the same refinement zones: 1 mm round the blade tips, 2 mm round the propeller, 4 mm in the wake, then 8 and 16 mm. Run 3 takes the settings of run 2 with cut cells switched on. It also has the automatic change to another layer method switched off, so that the mesh keeps the planner's layers.
+Both use the same refinement zones: 1 mm round the blade tips, 2 mm round the propeller, 4 mm in the wake, then 8 and 16 mm.
+
+### How run 2 differs from run 1
+
+Run 2 is not run 1 with only the meshing method switched. A difference between their results is therefore the sum of these:
+
+| Difference | What it can do to the result |
+| --- | --- |
+| Snapped cells instead of cut cells, planner instead of offset layers | what the comparison is about |
+| Blade root corner filled, up to 1.5 mm, under the front of each blade (0.30 to 0.32 R) | the geometry is slightly different there; expected to matter little, next to the hub, not measured |
+| Outer cylinder 12 instead of 5 propeller diameters in radius | less blockage in run 2; the published runs use 2.5 to 5 |
+| 0.5 mm cells on the whole blade, instead of 1 mm on the main surface and 0.125 mm on the thinnest edges | run 2 is finer on the main surface and coarser at the edges |
+| The trailing edge ends 0.36 mm early at 0.7 R (chord 103.91 mm, 104.27 mm in the geometry) | the blade is 0.35 % short there; not measured for run 1 |
+| Started afresh, instead of from the plain SST result | none, if both have settled |
+
+The turbulence model, its corrections, the incoming turbulence, the schemes, the relaxation and the way the forces are taken are the same in both.
+
+**Why not the same surface and cell sizes.** That was tried first. With the surface and refinement of run 1, snapped cells with planner layers gave a mesh with wall faces standing off the geometry, and thinner layers did not cure it:
+
+| Snapped mesh | Wall faces off the geometry | Used |
+| --- | --- | --- |
+| Surface and settings of run 1, 14 layers over 1.2 mm | 99 of 763,192, up to 0.08 mm | no |
+| the same with 6 to 12 thinner layers | 56 of 752,493, up to 0.08 mm | no |
+| the same with 2 layers in the root corner | 44 of about 795,000, up to 0.10 mm, and one invalid face | no |
+| Settings of run 2, root corner open | 283, up to 0.34 mm | no |
+| **Settings of run 2, root corner filled** | **none of 561,681** | **yes** |
+
+The fourth and fifth row differ in the filled corner only, so the narrow corner is the main cause. In it the hub and the overhanging blade front meet at 30 to 60 degrees, and the layers of both walls have no room. The rest of the faces are on the thin blade edges. Cut cells with offset layers mesh the open corner without this trouble.
+
+Run 3, cut cells with planner layers, is still to be meshed. Its differences from runs 1 and 2 will be listed here in the same way.
 
 ## What is here
 
