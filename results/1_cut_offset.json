@@ -1,0 +1,37 @@
+{
+  "iterations": [
+    483,
+    682
+  ],
+  "J": 1.2,
+  "thrust_N": 224.71,
+  "torque_Nm": 16.09,
+  "KT": 0.256,
+  "10KQ": 0.7333,
+  "eta0": 0.6668,
+  "thrust_swing_percent": 0.1,
+  "torque_swing_percent": 0.11,
+  "reference": {
+    "KT": 0.2949,
+    "10KQ": 0.776
+  },
+  "difference_percent": {
+    "KT": -13.19,
+    "10KQ": -5.51
+  },
+  "published_difference_percent": {
+    "model": "kOmegaSST",
+    "KT": [
+      -10.8,
+      -9.4
+    ],
+    "10KQ": [
+      -4.4,
+      -2.4
+    ]
+  },
+  "outside_published_range_points": {
+    "KT": -2.39,
+    "10KQ": -1.11
+  }
+}

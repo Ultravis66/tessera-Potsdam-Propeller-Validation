@@ -2,9 +2,66 @@
 
 Open-water thrust and torque of the Potsdam Propeller Test Case, meshed with [Tessera](https://github.com/Ultravis66/tessera) and solved with OpenFOAM 14, compared with the towing-tank measurements of SVA Potsdam. The same flow setup is run on three kinds of mesh, to see how much the meshing method changes the answer.
 
+![Tip and hub vortices behind the propeller, run 1 with k-kL-omega](pictures/flow_vortices_q.png)
+
+## Results
+
+Run 1 (cut cells, offset layers, 14.1 million cells) at J = 1.2, with three turbulence models on the same mesh. Blades only, as measured. Means over the last 200 iterations.
+
+| Turbulence model | Thrust | Difference | Torque | Difference | Efficiency | Swing of thrust, torque | Iteration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Measured** | **258.8 N** | | **17.03 N m** | | **0.726** | | |
+| [k-omega SST](cases/1_cut_offset), fully turbulent | 224.7 N | −13.2 % | 16.09 N m | −5.5 % | 0.667 | 0.1 %, 0.1 % | 682 |
+| [k-omega SST with transition](cases/1_cut_offset_sst_transition) (γ-Reθ) | 240.7 N | −7.0 % | 16.27 N m | −4.4 % | 0.706 | 0.2 %, 0.3 % | 1,403 |
+| [**k-kL-omega**](cases/1_cut_offset_kkl_omega) (transition) | **244.7 N** | **−5.5 %** | **16.75 N m** | **−1.6 %** | **0.697** | 0.2 %, 0.5 % | 1,557 |
+
+Letting the boundary layer be laminar where it is laminar brings back 6 to 8 of the 13 points missing in thrust. k-kL-omega is the closest on both thrust and torque. The records are in [`results/`](results).
+
+### Why the models differ
+
+Friction on the suction side, the same scale in all three (0 to 600 Pa). Plain SST has turbulent friction over most of the blade. With the transition models most of it stays laminar (blue). k-kL-omega also shows a wedge of turbulent flow near the tip.
+
+| k-omega SST | SST with transition | k-kL-omega |
+| --- | --- | --- |
+| ![k-omega SST](pictures/flow_friction_sst.png) | ![SST with transition](pictures/flow_friction_sst_transition.png) | ![k-kL-omega](pictures/flow_friction_kkl_omega.png) |
+
+### What is still low
+
+* All three runs are below published results made with the same kind of model (see [How a mesh is judged](#how-a-mesh-is-judged)): plain SST by 2.4 points in thrust, SST with transition by about 5. Part of the difference is therefore not the turbulence model.
+* What it is has not been separated. Candidates in this mesh and setup: the nose of the leading edge has only two or three cells across it at 0.7 R, the boundary layers get thin where the cell size changes near the edges, the average y+ on the blades is about 3 where the published transition runs have 0.4, and the correction for non-orthogonal cells is limited.
+* The turbulence intensity (1 %) was set beforehand, as in the published runs. It was not adjusted to match the measurement.
+
+## The flow
+
+Run 1 with k-kL-omega, iteration 1,557. All pictures on this page are made in the Tessera GUI.
+
+| | |
+| --- | --- |
+| ![Speed in a lengthwise cut](pictures/flow_wake_speed.png) Speed in a lengthwise cut. The jet behind the blades, the tip vortices along its edge and the slow water behind the end of the shaft. | ![Speed round the blade section](pictures/flow_section_speed.png) Speed round the blade in the plane z = 87.5 mm (0.7 R at the blade's axis). |
+| ![Pressure, suction side](pictures/flow_pressure_front.png) Pressure on the suction side, seen from the front. | ![Pressure, pressure side](pictures/flow_pressure_back.png) Pressure on the pressure side, seen from behind, hub and shaft hidden. |
+
+![The boundary layer on the blade](pictures/flow_boundary_layer.png)
+
+The boundary layer on the suction side at mid-chord, 3 mm wide. The speed is the one seen from the tank: the water at the wall moves with the blade at about 8 m/s (red), and half a millimetre further out it has the speed of the flow round the blade.
+
+The vortices in the picture at the top are the surface where the Q criterion is 5,000 1/s², coloured by speed, with the cells closer than 3.5 mm to a wall left out.
+
+## The mesh of run 1
+
+![Surface mesh of the propeller](pictures/mesh_propeller.png)
+
+| | |
+| --- | --- |
+| ![Refinement round the propeller](pictures/mesh_refinement.png) Refinement round the propeller and in the wake. | ![Blade section](pictures/mesh_section.png) The blade in the plane z = 87.5 mm. |
+| ![Layers at the leading edge](pictures/mesh_layers_leading_edge.png) Boundary layers at the leading edge. | ![Layers at the trailing edge](pictures/mesh_layers_trailing_edge.png) Boundary layers at the trailing edge. |
+
+![Whole cells round the blade](pictures/mesh_cells_3d.png)
+
+Whole cells in 3D: the stacks of boundary-layer cells on both sides of the blade and the Cartesian cells outside them.
+
 ## Test matrix
 
-All runs: J = 1.2 (4.5 m/s, 900 rpm), the same solver settings.
+All runs: J = 1.2 (4.5 m/s, 900 rpm). Run 1 is made with three turbulence models to find the one for the other two meshes, which then get the same settings.
 
 | Run | Mesh | Cells | Mesh check |
 | --- | --- | ---: | --- |
@@ -61,7 +118,7 @@ With a transition model (γ-Reθ, 1 % turbulence intensity) the same authors [1]
 | Average y+ on the blades | about 3 (run 1) | 0.4 [1], about 1 [3], 30 to 100 [4] |
 | Gap between blade and hub | closed | closed [3, 4] |
 | Forces | blades only | blades only [2, 4] |
-| Relaxation of p, U, turbulence | 0.2, 0.7, 0.5 | not stated; OpenFOAM 14's steady MRF examples use 0.3, 0.5 to 0.7, 0.5 to 0.7 |
+| Relaxation of p, U, turbulence | 0.2, 0.7, 0.5 (0.7 in the transition runs) | not stated; OpenFOAM 14's steady MRF examples use 0.3, 0.5 to 0.7, 0.5 to 0.7 |
 
 One difference from OpenFOAM's MRF examples is not tested: the correction for non-orthogonal cells is limited here (0.33), and not limited there.
 
@@ -78,14 +135,22 @@ One difference from OpenFOAM's MRF examples is not tested: the correction for no
 | Water | density 998.67 kg/m³, kinematic viscosity 1.070e-6 m²/s |
 | Inflow and speed | 4.5 m/s along −x, 900 rpm about +x |
 | Rotation | steady, rotating frame over the whole domain (MRF); blades, hub and shaft turn with it |
-| Turbulence | k-omega SST; inlet intensity 1 %, viscosity ratio 10 |
+| Turbulence | k-omega SST, k-omega SST with transition (γ-Reθ), k-kL-omega; inlet intensity 1 %, viscosity ratio 10 |
 | Walls | valid at any y+: Spalding wall function for the eddy viscosity, blended omega, zero gradient for k |
 | Boundaries | velocity inlet, pressure outlet, symmetry on the outer cylinder |
-| Relaxation | pressure 0.2, velocity 0.7, k and omega 0.5, held for the whole run |
+| Relaxation | pressure 0.2, velocity 0.7; turbulence 0.5 with plain SST, 0.7 with the transition models |
 | Pressure equation | solved to 10 % per pass, one non-orthogonal correction |
 | Schemes | first-order upwind until the run has settled, then second order until it has settled again |
 
 A run has settled when, over the last 200 iterations, thrust and torque each stay within 0.5 % with no drift left and the continuity error has stopped falling. The same rule is used on every mesh. Runs go on past that point, up to 3,000 iterations, to make sure the forces do not move again. The ITTC guideline ([7.5-03-02-03](https://www.ittc.info/media/8165/75-03-02-03.pdf), section 3.8) asks for residuals three orders of magnitude down, or steady forces where that is not reached.
+
+### The transition runs
+
+Both start from the plain SST result at iteration 682 and differ from each other in the turbulence model only.
+
+* The models are OpenFOAM's `kOmegaSSTLM` and `kkLOmega` with two corrections, built by Tessera as `libtransitionModels.so`: the onset is worked out in the rotating frame, and the turbulence of the inflow is held up to the propeller. Without the second one it dies away on the way to the blades.
+* The incoming turbulence is k = 0.00304 m²/s² with omega = 284 1/s for SST, and the same state for k-kL-omega, whose omega is 0.09 times that of SST (25.5 1/s).
+* Every setting is in `system/solverSetup.json` of the case, as the GUI wrote it.
 
 ### Start of the run
 
@@ -114,6 +179,8 @@ Both use the same refinement zones: 1 mm round the blade tips, 2 mm round the pr
 | Folder | Content |
 | --- | --- |
 | `cases/` | mesh settings (`system/meshDict`), boundary conditions (`0/`), solver files and the GUI setup of each run |
+| `results/` | thrust, torque and their coefficients of each run, against the measurement and the published results |
+| `pictures/` | the pictures on this page, 2400 x 1500 |
 | `reference/` | the measured values, and published CFD results for the same propeller |
 | `tools/propeller_forces.py` | KT and 10KQ out of a run's force file, against the measurements and against the published results with the same turbulence model |
 
