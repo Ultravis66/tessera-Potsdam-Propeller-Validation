@@ -1,0 +1,13 @@
+# Both cases meshed again on 28 December 2026 with the Tessera version of that day, same surfaces and settings.
+# "flow" is the mesh the forces were computed on (26 December 2026), "again" the new one. Times on 32 threads.
+quantity,run 1 flow,run 1 again,run 2 flow,run 2 again
+cells,14096941,14117303,13457102,13427765
+points,16246497,16267694,14321993,14305538
+faces,45868291,45932381,41573376,41494702
+largest skewness,3.500,3.521,3.500,3.500
+largest non-orthogonality [deg],80.14,81.74,83.93,85.41
+faces over 70 deg,5420,5464,821,622
+smallest face area [m2],4.3e-14,5.4e-23,8.5e-12,8.6e-12
+clock time [min:s],3:57,2:38,3:18,1:23
+points within 1 micrometre of a point of the flow mesh [%],,88.43,,96.27
+points within 0.05 mm of a point of the flow mesh [%],,99.48,,98.77

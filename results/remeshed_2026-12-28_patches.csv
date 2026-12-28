@@ -1,0 +1,16 @@
+# Wall patches of the meshes made again on 28 December 2026 against the meshes the forces were computed on.
+run,patch,faces flow,faces again,change of faces [%],area flow [cm2],change of area [%]
+1,blades,221193,221760,0.26,725.651,0.000
+1,bladeEdges,239700,239484,-0.09,69.131,-0.011
+1,bladeThin,158645,158920,0.17,13.427,0.056
+1,hub,32723,33466,2.27,274.860,-0.002
+1,shaft,4689,4700,0.23,484.075,0.062
+2,Wall_Blade_1,100372,100365,-0.01,160.822,0.000
+2,Wall_Blade_2,100368,100312,-0.06,160.841,0.004
+2,Wall_Blade_3,103523,103462,-0.06,160.820,-0.013
+2,Wall_Blade_4,105042,105025,-0.02,160.818,-0.008
+2,Wall_Blade_5,103386,103328,-0.06,160.833,0.003
+2,Wall_Mid,21616,20948,-3.09,96.718,-0.125
+2,Wall_Nose,7073,7073,0.00,177.350,0.000
+2,Wall_Shaft,5385,5377,-0.15,472.297,0.000
+2,Wall_Base,100,100,0.00,12.511,0.000

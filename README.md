@@ -1,8 +1,23 @@
 # Potsdam propeller (PPTC VP1304) with Tessera: CFD validation
 
-Open-water thrust and torque of the Potsdam Propeller Test Case, meshed with [Tessera](https://github.com/Ultravis66/tessera) and solved with OpenFOAM 14, compared with the towing-tank measurements of SVA Potsdam. The same flow setup is run on three kinds of mesh, to see how much the meshing method changes the answer.
+Open-water thrust and torque of the Potsdam Propeller Test Case, meshed with [Tessera](https://github.com/Ultravis66/tessera) and solved with OpenFOAM 14, compared with the towing-tank measurements of SVA Potsdam. The same flow setup is run on two kinds of mesh, cut cells and snapped cells, to see how much the meshing method changes the answer.
 
 ![Tip and hub vortices behind the propeller, run 1 with k-kL-omega](pictures/flow_vortices_q.png)
+
+## Conclusion
+
+**Both kinds of Tessera mesh are validated on this propeller at J = 1.2.** The forces on the blades come close to the towing tank, and close to each other. With the transition model k-kL-omega:
+
+| Mesh | Thrust against the measurement | Torque against the measurement |
+| --- | ---: | ---: |
+| Cut cells, offset layers | −5.5 % | −1.6 % |
+| Snapped cells, planner layers | −3.1 % | +1.2 % |
+
+* The two meshes are built in different ways and their forces differ by less than 3 %.
+* Both meshes pass OpenFOAM's `checkMesh`, with 14 layers on the blades and no wall faces damaged.
+* Made again with the Tessera version of 28 December 2026 and the same settings, both meshes come out nearly the same, in two thirds and in less than half of the time: see [The meshes made again](#the-meshes-made-again).
+
+What this does not show: one operating point was run (J = 1.2). There is no series of coarser and finer meshes, and thrust stays 1.5 points (snapped) and about 4 points (cut cells) below published results with a transition model. See [What is still low](#what-is-still-low).
 
 ## Results
 
@@ -47,34 +62,52 @@ Run 1 with k-kL-omega, iteration 1,557. All pictures on this page are made in th
 | ![Speed in a lengthwise cut](pictures/flow_wake_speed.png) Speed in a lengthwise cut. The jet behind the blades, the tip vortices along its edge and the slow water behind the end of the shaft. | ![Speed round the blade section](pictures/flow_section_speed.png) Speed round the blade in the plane z = 87.5 mm (0.7 R at the blade's axis). |
 | ![Pressure, suction side](pictures/flow_pressure_front.png) Pressure on the suction side, seen from the front. | ![Pressure, pressure side](pictures/flow_pressure_back.png) Pressure on the pressure side, seen from behind, hub and shaft hidden. |
 
-![The boundary layer on the blade](pictures/flow_boundary_layer.png)
-
-The boundary layer on the suction side at mid-chord, 3 mm wide. The speed is the one seen from the tank: the water at the wall moves with the blade at about 8 m/s (red), and half a millimetre further out it has the speed of the flow round the blade.
-
 The vortices in the picture at the top are the surface where the Q criterion is 5,000 1/s², coloured by speed, with the cells closer than 3.5 mm to a wall left out.
 
-## The mesh of run 1
+## The two meshes side by side
 
-![Surface mesh of the propeller](pictures/mesh_propeller.png)
+Cut cells on the left (run 1), snapped cells on the right (run 2). The pictures show the meshes [made again](#the-meshes-made-again) on 28 December 2026. The forces were computed on the ones made two days earlier, which are nearly the same.
 
-| | |
+| Cut cells, offset layers | Snapped cells, planner layers |
 | --- | --- |
-| ![Refinement round the propeller](pictures/mesh_refinement.png) Refinement round the propeller and in the wake. | ![Blade section](pictures/mesh_section.png) The blade in the plane z = 87.5 mm. |
-| ![Layers at the leading edge](pictures/mesh_layers_leading_edge.png) Boundary layers at the leading edge. | ![Layers at the trailing edge](pictures/mesh_layers_trailing_edge.png) Boundary layers at the trailing edge. |
+| ![Propeller, cut cells](pictures/mesh_propeller.png) | ![Propeller, snapped cells](pictures/mesh_propeller_S.png) |
+| The surface mesh, one colour per patch. The thin edges of the blades are patches of their own, with finer cells. | The same view. Each blade is one patch, with 0.5 mm cells all over. |
+| ![Refinement, cut cells](pictures/mesh_refinement.png) | ![Refinement, snapped cells](pictures/mesh_refinement_S.png) |
+| A lengthwise cut: 1 mm cells round the blade tips, 2 mm round the propeller, 4 mm in the wake. | The same refinement zones. |
+| ![Blade section, cut cells](pictures/mesh_section.png) | ![Blade section, snapped cells](pictures/mesh_section_S.png) |
+| A cut through a blade. The cells stay square up to the layers; the finest are at the trailing edge. | The cells bend to follow the blade, with a wider band of fine cells round it. |
+| ![Whole cells, cut cells](pictures/mesh_cells_3d.png) | ![Whole cells, snapped cells](pictures/mesh_cells_3d_S.png) |
+| Whole cells beside the blade (on the right), coloured by skewness from 0 to 4. | The same, with the same colours. |
 
-![Whole cells round the blade](pictures/mesh_cells_3d.png)
+Skewness is lower in the snapped mesh. Tessera aims below 3.5, and 3.8 is its limit. In the meshes of the pictures:
 
-Whole cells in 3D: the stacks of boundary-layer cells on both sides of the blade and the Cartesian cells outside them.
+| Cells with a skewness above | Cut cells | Snapped cells |
+| --- | ---: | ---: |
+| 1 | 9.1 % | 1.5 % |
+| 2 | 2.4 % | 0.06 % |
+| 3 | 0.2 % | 0.003 % |
+| Largest | 3.52 | 3.50 |
+
+The cut cells hold the thin edges better. Distance between the end of the trailing edge in the mesh and in the geometry, in the meshes the forces were computed on:
+
+| Plane | Cut cells | Snapped cells |
+| --- | ---: | ---: |
+| z = 75 mm | under 0.005 mm | 0.18 mm |
+| z = 87.5 mm | under 0.005 mm | 0.36 mm |
+| z = 100 mm | under 0.005 mm | 0.71 mm |
+
+The cells there are 0.125 mm in run 1 and 0.5 mm in run 2, so this is not the method alone.
 
 ## Test matrix
 
-All runs: J = 1.2 (4.5 m/s, 900 rpm). Run 1 is made with three turbulence models to find the one for the other two meshes. That is k-kL-omega; runs 2 and 3 are made with it and the same flow settings.
+All runs: J = 1.2 (4.5 m/s, 900 rpm). Run 1 is made with three turbulence models to find the one for the other mesh. That is k-kL-omega; run 2 is made with it and the same flow settings.
 
 | Run | Mesh | Cells | Mesh check |
 | --- | --- | ---: | --- |
 | [1](cases/1_cut_offset) | Cut cells, offset layers | 14,096,941 | OK, skewness 3.50, non-orthogonality 80.1° |
 | [2](cases/2_snapped_planner_kkl_omega) | Snapped cells, constraint planner layers | 13,457,102 | OK, skewness 3.50, non-orthogonality 83.9° |
-| [3](cases/3_cut_planner) | Cut cells, constraint planner layers | | |
+
+These are the meshes the forces were computed on. A third kind, cut cells with planner layers ([settings](cases/3_cut_planner)), was planned and has not been run.
 
 ## Reference
 
@@ -207,7 +240,7 @@ Run 2 is not run 1 with only the meshing method switched. A difference between t
 | Blade root corner filled, up to 1.5 mm, under the front of each blade (0.30 to 0.32 R) | the geometry is slightly different there; expected to matter little, next to the hub, not measured |
 | Outer cylinder 12 instead of 5 propeller diameters in radius | less blockage in run 2; the published runs use 2.5 to 5 |
 | 0.5 mm cells on the whole blade, instead of 1 mm on the main surface and 0.125 mm on the thinnest edges | run 2 is finer on the main surface and coarser at the edges |
-| The trailing edge ends 0.36 mm early at 0.7 R (chord 103.91 mm, 104.27 mm in the geometry) | the blade is 0.35 % short there; not measured for run 1 |
+| The trailing edge ends 0.36 mm early at 0.7 R (chord 103.91 mm, 104.27 mm in the geometry), and more towards the tip; in run 1 it ends where the geometry does | the blade is 0.35 % short there; see [The two meshes side by side](#the-two-meshes-side-by-side) |
 | Started from 228 iterations of plain SST, instead of from its settled result | none, if both have settled |
 | Relaxation of velocity and turbulence 0.5 instead of 0.7 | none, if both have settled; it only changes how fast the run gets there |
 | y+ about 1.5 on hub and shaft, instead of 110 to 190 | the flow along the hub is resolved down to the wall in run 2 and modelled in run 1; the forces are taken on the blades only |
@@ -226,15 +259,36 @@ The turbulence model, its corrections, the incoming turbulence, the schemes and 
 
 The fourth and fifth row differ in the filled corner only, so the narrow corner is the main cause. In it the hub and the overhanging blade front meet at 30 to 60 degrees, and the layers of both walls have no room. The rest of the faces are on the thin blade edges. Cut cells with offset layers mesh the open corner without this trouble.
 
-Run 3, cut cells with planner layers, is still to be meshed. Its differences from runs 1 and 2 will be listed here in the same way.
+## The meshes made again
+
+On 28 December 2026 both cases were meshed again in the Tessera GUI with the version of that day. Surfaces and settings were left as they were. The flow was not computed again on the new meshes.
+
+| | Run 1, used for the forces | Run 1, made again | Run 2, used for the forces | Run 2, made again |
+| --- | ---: | ---: | ---: | ---: |
+| `checkMesh` | OK | OK | OK | OK |
+| Cells | 14,096,941 | 14,117,303 | 13,457,102 | 13,427,765 |
+| Change in cells | | +0.14 % | | −0.22 % |
+| Largest skewness | 3.50 | 3.52 | 3.50 | 3.50 |
+| Largest non-orthogonality | 80.1° | 81.7° | 83.9° | 85.4° |
+| Faces at more than 70° | 5,420 | 5,464 | 821 | 622 |
+| Points within 0.05 mm of a point of the first mesh | | 99.5 % | | 98.8 % |
+| Largest change in the area of a blade patch | | 0.06 % | | 0.01 % |
+| Layers on the blades | 14 | 14 | 14 | 14 |
+| Time on 32 threads | 3 min 57 s | 2 min 38 s | 3 min 18 s | 1 min 23 s |
+
+* The changes are far smaller than the differences between run 1 and run 2, whose forces are within 3 % of each other. The forces are therefore not expected to change much; this was not tested.
+* The hub between the blades changed most, in run 2: 3.1 % fewer wall faces. The forces are taken on the blades only.
+* One wall face of the new cut-cell mesh has collapsed to a line (5e-23 m²), in the corner at the foot of a blade. `checkMesh` accepts it. It is a fault of the mesher and still to be repaired. The mesh used for the forces does not have it.
+
+All numbers, also per wall patch, are in [`results/`](results).
 
 ## What is here
 
 | Folder | Content |
 | --- | --- |
 | `cases/` | mesh settings (`system/meshDict`), boundary conditions (`0/`), solver files and the GUI setup of each run |
-| `results/` | thrust, torque and their coefficients of each run, against the measurement and the published results |
-| `pictures/` | the pictures on this page, 2400 x 1500 |
+| `results/` | thrust, torque and their coefficients of each run, against the measurement and the published results; the comparison of the meshes made again |
+| `pictures/` | the pictures on this page; the names that end in `_S` are the snapped mesh |
 | `reference/` | the measured values, and published CFD results for the same propeller |
 | `tools/propeller_forces.py` | KT and 10KQ out of a run's force file, against the measurements and against the published results with the same turbulence model |
 
