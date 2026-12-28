@@ -99,6 +99,6 @@ functions
     }
 }
 
-libs              ("/root/tessera_transition/work/of_models/lib-of$WM_PROJECT_VERSION/libtransitionModels.so");
+libs              ("libtransitionModels.so");
 
 // ************************************************************************* //
