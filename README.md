@@ -278,7 +278,7 @@ On 28 December 2026 both cases were meshed again in the Tessera GUI with the ver
 
 * The changes are far smaller than the differences between run 1 and run 2, whose forces are within 3 % of each other. The forces are therefore not expected to change much; this was not tested.
 * The hub between the blades changed most, in run 2: 3.1 % fewer wall faces. The forces are taken on the blades only.
-* One wall face of the new cut-cell mesh has collapsed to a line (5e-23 m²), in the corner at the foot of a blade. `checkMesh` accepts it. It is a fault of the mesher and still to be repaired. The mesh used for the forces does not have it.
+* One wall face of the new cut-cell mesh has collapsed to a line (5e-23 m²), in the corner at the foot of a blade. `checkMesh` accepts it. It was a fault of the mesher, repaired the same day (Tessera `8f51b127`): the same settings now give the same mesh without that face. The mesh used for the forces does not have it.
 
 All numbers, also per wall patch, are in [`results/`](results).
 
