@@ -32,7 +32,7 @@ gradSchemes
 divSchemes
 {
     default                       Gauss linear;
-    div(phi,U)                    bounded Gauss upwind;
+    div(phi,U)                    bounded Gauss linearUpwind limited;
     div(phi,kt)                   bounded Gauss upwind;
     div(phi,kl)                   bounded Gauss upwind;
     div(phi,omega)                bounded Gauss upwind;

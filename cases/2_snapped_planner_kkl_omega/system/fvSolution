@@ -79,8 +79,8 @@ relaxationFactors
     }
     equations
     {
-        U               0.7;
-        "(kt|kl|omega)" 0.7;
+        U               0.5;
+        "(kt|kl|omega)" 0.5;
     }
 }
 

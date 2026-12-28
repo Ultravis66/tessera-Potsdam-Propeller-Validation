@@ -6,18 +6,22 @@ Open-water thrust and torque of the Potsdam Propeller Test Case, meshed with [Te
 
 ## Results
 
-Run 1 (cut cells, offset layers, 14.1 million cells) at J = 1.2, with three turbulence models on the same mesh. Blades only, as measured. Means over the last 200 iterations.
+All at J = 1.2, blades only, as measured. Means over the last 200 iterations. Run 1 has cut cells with offset layers (14.1 million cells) and is made with three turbulence models. Run 2 has snapped cells with planner layers (13.5 million cells) and is made with the model that did best in run 1.
 
-| Turbulence model | Thrust | Difference | Torque | Difference | Efficiency | Swing of thrust, torque | Iteration |
+| Run and turbulence model | Thrust | Difference | Torque | Difference | Efficiency | Swing of thrust, torque | Iteration |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Measured** | **258.8 N** | | **17.03 N m** | | **0.726** | | |
-| [k-omega SST](cases/1_cut_offset), fully turbulent | 224.7 N | −13.2 % | 16.09 N m | −5.5 % | 0.667 | 0.1 %, 0.1 % | 948 |
-| [k-omega SST with transition](cases/1_cut_offset_sst_transition) (γ-Reθ) | 240.7 N | −7.0 % | 16.27 N m | −4.4 % | 0.706 | 0.2 %, 0.3 % | 1,403 |
-| [**k-kL-omega**](cases/1_cut_offset_kkl_omega) (transition) | **244.7 N** | **−5.5 %** | **16.75 N m** | **−1.6 %** | **0.697** | 0.2 %, 0.5 % | 1,557 |
+| 1, [k-omega SST](cases/1_cut_offset), fully turbulent | 224.7 N | −13.2 % | 16.09 N m | −5.5 % | 0.667 | 0.1 %, 0.1 % | 948 |
+| 1, [k-omega SST with transition](cases/1_cut_offset_sst_transition) (γ-Reθ) | 240.7 N | −7.0 % | 16.27 N m | −4.4 % | 0.706 | 0.2 %, 0.3 % | 1,403 |
+| 1, [k-kL-omega](cases/1_cut_offset_kkl_omega) (transition) | 244.7 N | −5.5 % | 16.75 N m | −1.6 % | 0.697 | 0.2 %, 0.5 % | 1,557 |
+| 2, [**k-kL-omega**](cases/2_snapped_planner_kkl_omega) (transition) | **250.9 N** | **−3.1 %** | **17.23 N m** | **+1.2 %** | **0.695** | 0.4 %, 0.6 % | 1,692 |
 
-Run 2 (snapped cells) with k-kL-omega is running; its result will be added here. Its mesh differs from the one of run 1 in more than the method: see [How run 2 differs from run 1](#how-run-2-differs-from-run-1).
+* **Turbulence model.** Letting the boundary layer be laminar where it is laminar brings back 6 to 8 of the 13 points missing in thrust on the mesh of run 1. k-kL-omega is the closest on both thrust and torque.
+* **Mesh.** Run 2 gives 2.5 % more thrust and 2.8 % more torque than run 1 with the same model. Thrust is closer to the measurement, torque about as close, now on the high side. The efficiency hardly changes and stays about 4 % low in both.
+* The two meshes differ in more than the method, so the gain is not proof that snapped cells are better: see [How run 2 differs from run 1](#how-run-2-differs-from-run-1).
+* Run 2 ends on a slow swing. Over its last 400 iterations thrust stays between 250.4 and 251.9 N.
 
-Letting the boundary layer be laminar where it is laminar brings back 6 to 8 of the 13 points missing in thrust. k-kL-omega is the closest on both thrust and torque. The records are in [`results/`](results).
+The records are in [`results/`](results).
 
 ### Why the models differ
 
@@ -29,8 +33,9 @@ Friction on the suction side, the same scale in all three (0 to 600 Pa). Plain S
 
 ### What is still low
 
-* All three runs are below published results made with the same kind of model (see [How a mesh is judged](#how-a-mesh-is-judged)): plain SST by 2.4 points in thrust, SST with transition by about 5. Part of the difference is therefore not the turbulence model.
-* What it is has not been separated. Candidates in this mesh and setup: the nose of the leading edge has only two or three cells across it at 0.7 R, the boundary layers get thin where the cell size changes near the edges, the average y+ on the blades is about 3 where the published transition runs have 0.4, and the correction for non-orthogonal cells is limited.
+* The runs on mesh 1 are below published results made with the same kind of model (see [How a mesh is judged](#how-a-mesh-is-judged)): plain SST by 2.4 points in thrust, SST with transition by about 5, k-kL-omega by about 4. Part of the difference is therefore not the turbulence model.
+* Run 2 is 1.5 points below the published transition results in thrust, and inside their range in torque.
+* What makes up the rest has not been separated. Candidates in mesh 1 and in the setup: the nose of the leading edge has only two or three cells across it at 0.7 R, the boundary layers get thin where the cell size changes near the edges, the average y+ on the blades is about 3 where the published transition runs have 0.4, and the correction for non-orthogonal cells is limited.
 * The turbulence intensity (1 %) was set beforehand, as in the published runs. It was not adjusted to match the measurement.
 
 ## The flow
@@ -107,7 +112,7 @@ So at J = 1.2:
 * What the mesh or the setup has to answer for is the part outside that range, and the difference between the meshes.
 * The difference from the measurement is still recorded for every run.
 
-With a transition model (γ-Reθ, 1 % turbulence intensity) the same authors [1] come within 2 % on thrust at J = 1.2: −1.6 % with OpenFOAM and −0.8 % with STAR-CCM+. Their meshes have an average y+ of 0.4; the blade layers here give about 3.
+With a transition model (γ-Reθ, 1 % turbulence intensity) the same authors [1] come within 2 % on thrust at J = 1.2: −1.6 % with OpenFOAM and −0.8 % with STAR-CCM+. Their meshes have an average y+ of 0.4; the blade layers here give about 3 in run 1 and 2 in run 2.
 
 ### The setup against the published ones
 
@@ -117,10 +122,10 @@ With a transition model (γ-Reθ, 1 % turbulence intensity) the same authors [1]
 | Velocity, turbulence schemes | second order, first order | the same in the OpenFOAM runs of [1] and in [4] |
 | Inlet turbulence | intensity 1 %, viscosity ratio 10 | the same in the SST runs of [1] |
 | Radius of the domain | 5 diameters (run 1), 12 (run 2) | 5 diameters [1, 2], 2.5 [3, 4] |
-| Average y+ on the blades | about 3 (run 1) | 0.4 [1], about 1 [3], 30 to 100 [4] |
+| Average y+ on the blades | about 3 (run 1), 2 (run 2) | 0.4 [1], about 1 [3], 30 to 100 [4] |
 | Gap between blade and hub | closed | closed [3, 4] |
 | Forces | blades only | blades only [2, 4] |
-| Relaxation of p, U, turbulence | 0.2, 0.7, 0.5 (0.7 in the transition runs) | not stated; OpenFOAM 14's steady MRF examples use 0.3, 0.5 to 0.7, 0.5 to 0.7 |
+| Relaxation of p, U, turbulence | run 1: 0.2, 0.7, 0.5 (0.7 in the transition runs); run 2: 0.2, 0.5, 0.5 | not stated; OpenFOAM 14's steady MRF examples use 0.3, 0.5 to 0.7, 0.5 to 0.7 |
 
 One difference from OpenFOAM's MRF examples is not tested: the correction for non-orthogonal cells is limited here (0.33), and not limited there.
 
@@ -140,7 +145,7 @@ One difference from OpenFOAM's MRF examples is not tested: the correction for no
 | Turbulence | k-omega SST, k-omega SST with transition (γ-Reθ), k-kL-omega; inlet intensity 1 %, viscosity ratio 10 |
 | Walls | valid at any y+: Spalding wall function for the eddy viscosity, blended omega, zero gradient for k |
 | Boundaries | velocity inlet, pressure outlet, symmetry on the outer cylinder |
-| Relaxation | pressure 0.2, velocity 0.7; turbulence 0.5 with plain SST, 0.7 with the transition models |
+| Relaxation | run 1: pressure 0.2, velocity 0.7; turbulence 0.5 with plain SST, 0.7 with the transition models. Run 2: 0.2, 0.5, 0.5 |
 | Pressure equation | solved to 10 % per pass, one non-orthogonal correction |
 | Schemes | first-order upwind until the run has settled, then second order until it has settled again |
 
@@ -148,11 +153,24 @@ A run has settled when, over the last 200 iterations, thrust and torque each sta
 
 ### The transition runs
 
-On the mesh of run 1 both start from the plain SST result at iteration 682 and differ from each other in the turbulence model only. Run 2 starts afresh.
+On the mesh of run 1 both start from the plain SST result at iteration 682 and differ from each other in the turbulence model only. Run 2 goes through the same steps on its own mesh, see below.
 
 * The models are OpenFOAM's `kOmegaSSTLM` and `kkLOmega` with two corrections, built by Tessera as `libtransitionModels.so`: the onset is worked out in the rotating frame, and the turbulence of the inflow is held up to the propeller. Without the second one it dies away on the way to the blades.
 * The incoming turbulence is k = 0.00304 m²/s² with omega = 284 1/s for SST, and the same state for k-kL-omega, whose omega is 0.09 times that of SST (25.5 1/s).
 * Every setting is in `system/solverSetup.json` of the case, as the GUI wrote it.
+
+### The steps of run 2
+
+| Iterations | Turbulence model | Velocity scheme |
+| --- | --- | --- |
+| 1 to 109 | plain SST | first order |
+| 110 to 228 | plain SST, not settled yet | second order |
+| 229 to 1,692 | k-kL-omega | second order |
+
+Two things did not work on this mesh:
+
+* **Starting with k-kL-omega straight away.** The speed ran away at the trailing edges of all five blades within 41 iterations.
+* **Velocity and turbulence relaxation of 0.7,** as in run 1. The water 1 to 5 m ahead of the propeller began to swirl within 100 iterations, up to 29 m/s where it should be still, and the thrust went to 320 N. The run was taken back to iteration 337 and finished with 0.5. The likely reason is the size of the cells there, 128 mm against 64 mm in run 1, in a domain that is all in the rotating frame; this was not tested on its own. The continuity error showed it about 40 iterations before the thrust did.
 
 ### Start of the run
 
@@ -170,7 +188,8 @@ Each mesh was used as it was built; none was changed for these runs. They are no
 | Outer cylinder | radius 1.25 m, x from −2.5 to 1.25 m | radius 3 m, x from −3 to 5 m |
 | Blade cells | 1 mm; 0.5 mm where the blade is thinner than 1.2 mm, 0.125 mm below 0.4 mm | 0.5 mm |
 | Layers on the blades | 14, first cell 15 µm (thinner on the thin edges) | 14, first cell 15 µm |
-| Average y+ by area | main blade surface 3.2, blade edges 1.6, thinnest edges 0.8, hub 113, shaft 191 | |
+| Average y+ by area | main blade surface 3.2, blade edges 1.6, thinnest edges 0.8, hub 113, shaft 191 | blades 2.1, hub 1.4, nose 1.3, shaft 1.5 |
+| Largest cells, far from the propeller | 64 mm | 128 mm |
 | Layers on the hub | none | 14 between the blades, thin single layer on nose, shaft and base |
 | Blade feet | gap between blade and hub closed, the narrow corner under the blade fronts left open | the same gap closed, and that corner filled, up to 1.5 mm |
 | Blade surface | one patch, thin edges split off for finer cells | one patch per blade, no split |
@@ -189,9 +208,11 @@ Run 2 is not run 1 with only the meshing method switched. A difference between t
 | Outer cylinder 12 instead of 5 propeller diameters in radius | less blockage in run 2; the published runs use 2.5 to 5 |
 | 0.5 mm cells on the whole blade, instead of 1 mm on the main surface and 0.125 mm on the thinnest edges | run 2 is finer on the main surface and coarser at the edges |
 | The trailing edge ends 0.36 mm early at 0.7 R (chord 103.91 mm, 104.27 mm in the geometry) | the blade is 0.35 % short there; not measured for run 1 |
-| Started afresh, instead of from the plain SST result | none, if both have settled |
+| Started from 228 iterations of plain SST, instead of from its settled result | none, if both have settled |
+| Relaxation of velocity and turbulence 0.5 instead of 0.7 | none, if both have settled; it only changes how fast the run gets there |
+| y+ about 1.5 on hub and shaft, instead of 110 to 190 | the flow along the hub is resolved down to the wall in run 2 and modelled in run 1; the forces are taken on the blades only |
 
-The turbulence model, its corrections, the incoming turbulence, the schemes, the relaxation and the way the forces are taken are the same in both.
+The turbulence model, its corrections, the incoming turbulence, the schemes and the way the forces are taken are the same in both.
 
 **Why not the same surface and cell sizes.** That was tried first. With the surface and refinement of run 1, snapped cells with planner layers gave a mesh with wall faces standing off the geometry, and thinner layers did not cure it:
 
