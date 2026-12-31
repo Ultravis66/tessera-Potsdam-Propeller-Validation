@@ -297,3 +297,7 @@ The meshes and flow fields are too large to keep here. The propeller geometry is
 ## Credit
 
 Geometry and measurements: SVA Potsdam GmbH, Potsdam Propeller Test Case.
+
+## Licence
+
+GPL-3.0, as Tessera: see [LICENSE](LICENSE). The propeller geometry and the measurements belong to SVA Potsdam, and the published CFD results in `reference/` to their authors.
